@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-navy: #071b50;
+  --color-electric: #075cea;
+  --color-flame: #f47721;
+  --color-mist: #f4f5f9;
+  --color-slate: #3b4a72;
+  --breakpoint-md: 48rem;
+}
+
+#industries, #contact { scroll-margin-top: 5rem; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body { background: #fff; color: var(--color-navy); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-electric); outline-offset: 3px; }
+footer :focus-visible { outline-color: #fff; }
+
+.headline { font-weight: 750; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; font-size: clamp(2.1rem, 4.4vw, 4.25rem); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.6rem; border-radius: .6rem; font-weight: 600; transition: background-color .2s, color .2s; }
+.btn-primary { background: var(--color-electric); color: #fff; }
+.btn-primary:hover { background: #054bc2; }
+.btn-outline { border: 1.5px solid var(--color-navy); background: #fff; }
+.btn-outline:hover { background: var(--color-navy); color: #fff; }
+
+/* Each stage holds its text in place while the 3D scene behind it moves. */
+.stage { position: relative; }
+.stage-inner { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 5rem 1.5rem 2rem; }
+@media (min-width: 48rem) { .stage-inner { justify-content: center; padding: 6rem clamp(2.5rem, 6vw, 7rem) 3rem; } }
+@media (max-height: 35rem) {
+  .stage { height: auto !important; }
+  .stage-inner { position: relative; height: auto; min-height: 100svh; }
+}
+
+@media (max-width: 47.99rem) and (max-height: 42rem) { [data-reveal] p { display: none; } }
+
+.backdrop { background:
+  radial-gradient(90% 70% at 100% 25%, #dfeaff 0, transparent 62%),
+  radial-gradient(70% 55% at 0 105%, #d3e3ff 0, transparent 65%), #fff; }
+
+.scene-loading { animation: breathe 1.6s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .25 } to { opacity: .7 } }
+
+.field { width: 100%; min-height: 48px; border: 1px solid #a9b5d2; border-radius: .5rem; padding: .7rem .9rem; background: #fff; font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading { animation: none; }
+  .btn { transition: none; }
+}
