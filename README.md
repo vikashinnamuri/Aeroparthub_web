@@ -1,27 +1,50 @@
 # AeroPartHub website
 
-Corporate site for AeroPartHub, built with Next.js, Tailwind CSS, React Three Fiber and GSAP. It builds to static files.
+Corporate site for AeroPartHub: a scroll-driven 3D story from battery to assembled drone, industry scenes, product
+categories and an enquiry form. Next.js (static export), Tailwind CSS, React Three Fiber, GSAP.
 
 ```
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site in out/
+npm run dev         # http://localhost:3000
+npm run typecheck
+npm run build       # static site in out/
 ```
 
-## Settings
+## Deploy to GitHub Pages
 
-Copy `.env.example` to `.env.local` for local work. On GitHub, add `SHOP_URL`, `ENQUIRY_ENDPOINT` and `SITE_URL`
-under Settings > Secrets and variables > Actions > Variables.
+1. Repository **Settings > Pages > Source: GitHub Actions**.
+2. Merge to `main`. `.github/workflows/deploy.yml` builds and publishes.
 
-## Hosting on GitHub Pages
+## Configure
 
-1. Settings > Pages > Source: **GitHub Actions**.
-2. Merge to `main`. `.github/workflows/deploy.yml` builds and publishes the site.
+Add these under **Settings > Secrets and variables > Actions > Variables** (for local work copy `.env.example` to
+`.env.local`), then run the deploy workflow again.
 
-## Where things are
+| Variable | Effect while empty |
+|---|---|
+| `SHOP_URL`: the online store address | Shop links open a placeholder page |
+| `ENQUIRY_ENDPOINT`: form service that accepts a JSON POST | Form falls back to `CONTACT_EMAIL` |
+| `CONTACT_EMAIL`: enquiry inbox, opened in the visitor's email app | With neither set, the form is disabled and says so |
+| `SITE_URL`: final public address | Search engines are asked not to index the site |
 
-- `content/site.ts`: all copy, links and lists
-- `components/scene/`: the 3D scene. `Battery.tsx` is a **prototype** modelled from one reference image
-- `animation/`: scroll timeline and battery poses
+`CONTACT_EMAIL` is visible to anyone who views the site, so use a business address.
 
-The drone parts and assembly animation are not built yet.
+## Edit content
+
+| What | Where |
+|---|---|
+| Navigation, store category paths, contact and social links | `content/site.ts` |
+| Products, ecosystem groups, assembly steps, industries, battery facts | `content/hardware.ts` |
+| Labels on the 3D models | `content/callouts.ts` |
+| Headlines and body text | `components/sections/` |
+| Privacy policy | `app/privacy/page.tsx` (placeholder) |
+
+## Documentation
+
+- [Technical plan](docs/PLAN.md)
+- [Animation and responsive design](docs/ANIMATION.md)
+- [Asset manifest and how to rebuild models](docs/ASSETS.md)
+- [Test results and limits](docs/QA.md)
+- [Research summary](docs/RESEARCH.md)
+
+The 3D models and imagery are **illustrative prototypes**, not real products.
