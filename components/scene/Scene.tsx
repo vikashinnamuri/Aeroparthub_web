@@ -4,6 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr, Environment, Lightformer, PerformanceMonitor, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { story } from "@/animation/store";
+import { asset } from "@/content/site";
 import { Aircraft } from "./Aircraft";
 import { Callouts } from "./Callouts";
 import { Director } from "./Director";
@@ -21,19 +22,19 @@ function Clock() {
   return null;
 }
 
+/** A photographed studio (Poly Haven, CC0) for believable reflections, with softboxes and rim strips added. */
 function Studio() {
   return (
     <>
-      <Environment resolution={256} frames={1}>
-        <color attach="background" args={["#8e919a"]} />
-        <Lightformer form="rect" intensity={2.6} position={[3, 4, 6]} scale={[6, 5, 1]} />
-        <Lightformer form="rect" intensity={4.5} position={[-6, 2, 1]} rotation-y={Math.PI / 2} scale={[2, 8, 1]} />
-        <Lightformer form="rect" intensity={3.5} position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
-        <Lightformer form="rect" intensity={2.6} color="#cfe0ff" position={[6, 0, -2]} rotation-y={-Math.PI / 2} scale={[3, 7, 1]} />
-        <Lightformer form="rect" intensity={3} color="#7fa8ff" position={[0, 2, -7]} scale={[8, 1.5, 1]} />
+      <Environment files={asset("/env/studio.exr")} resolution={256} frames={1} environmentIntensity={0.62}>
+        <Lightformer form="rect" intensity={1.2} position={[3, 4, 6]} scale={[6, 5, 1]} />
+        <Lightformer form="rect" intensity={2.6} position={[-6, 2, 1]} rotation-y={Math.PI / 2} scale={[1.2, 8, 1]} />
+        <Lightformer form="rect" intensity={1.8} position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#cfe0ff" position={[6, 0, -2]} rotation-y={-Math.PI / 2} scale={[1.6, 7, 1]} />
+        <Lightformer form="rect" intensity={2.4} color="#7fa8ff" position={[0, 2, -7]} scale={[8, 1.5, 1]} />
       </Environment>
-      <directionalLight position={[4, 7, 6]} intensity={1.3} />
-      <directionalLight position={[-6, 3, -4]} intensity={0.8} color="#9cbcff" />
+      <directionalLight position={[4, 7, 6]} intensity={0.9} />
+      <directionalLight position={[-6, 3, -4]} intensity={0.9} color="#9cbcff" />
     </>
   );
 }
@@ -85,7 +86,9 @@ export default function Scene() {
       >
         <PerformanceMonitor onDecline={() => setMaxDpr(1)}>
           <Clock />
-          <Studio />
+          <Suspense fallback={null}>
+            <Studio />
+          </Suspense>
           <Director />
           <Suspense fallback={null}>
             <Aircraft />

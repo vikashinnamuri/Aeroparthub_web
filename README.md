@@ -43,8 +43,12 @@ Add these under **Settings > Secrets and variables > Actions > Variables** (for 
 
 - [Technical plan](docs/PLAN.md)
 - [Animation and responsive design](docs/ANIMATION.md)
-- [Asset manifest and how to rebuild models](docs/ASSETS.md)
+- [Asset manifest, licences and how to rebuild models](docs/ASSETS.md)
+- [Renders compared with real hardware](docs/COMPARISON.md)
+- [What is needed from the client](docs/CLIENT-ASSETS.md)
 - [Test results and limits](docs/QA.md)
 - [Research summary](docs/RESEARCH.md)
 
-The 3D models and imagery are **illustrative prototypes**, not real products.
+The aircraft is an **illustrative configuration**, not an AeroPartHub product: parts of it are licensed models of other
+makers' development hardware, and others (including the battery) are stand-ins. The industry photographs do not show
+AeroPartHub deployments.

@@ -16,20 +16,22 @@ reported no violations after one fix.
 
 | Item | Budget | Measured |
 |---|---|---|
-| Battery model | ≤ 400 KB | 167 KB |
-| All other models | ≤ 1.5 MB | 610 KB |
-| Triangles on screen | ≤ 300k | about 119k |
-| JavaScript downloaded, gzip | ≤ 500 KB | 488 KB (233 KB referenced by the page itself, the rest with the 3D view) |
-| Largest industry image | ≤ 220 KB | 200 KB |
-| Draw calls, full aircraft | none set | 156 |
+| Battery model | ≤ 400 KB | 249 KB |
+| All other models | ≤ 1.5 MB | 1.44 MB (was 610 KB with the procedural models) |
+| Studio lighting map | none set | 111 KB |
+| Triangles on screen | ≤ 300k | about 105k |
+| JavaScript downloaded, gzip | ≤ 500 KB | 489 KB |
+| Largest industry image | ≤ 220 KB | 190 KB |
+| Draw calls, full aircraft | none set | about 135 |
 
-Battery visible 0.6 s and all parts 2.0 s after navigation, on a local server with no network delay. These are not
-predictions of real load times.
+Load times were not measured again. The models are larger than before, so expect the aircraft to appear later on a
+slow connection.
 
 ## Screenshots
 
-`docs/screenshots/before/` is the previous site. `docs/screenshots/after/` covers each storyboard state on desktop and
-phone, plus samples at tablet and landscape sizes and the reduced-motion page.
+`docs/screenshots/before/` is the site with the procedural models and scenes; `docs/screenshots/after/` is the current
+one. They cover the storyboard states on desktop and phone, samples at tablet and landscape sizes and the
+reduced-motion page. Pairs side by side are in [COMPARISON.md](COMPARISON.md).
 
 ## Not tested
 
@@ -39,4 +41,4 @@ phone, plus samples at tablet and landscape sizes and the reduced-motion page.
 - Lighthouse scores on the deployed site.
 - A real form service or store (none is configured).
 
-If a low-end phone stutters, the first thing to try is merging parts to cut the 156 draw calls.
+If a low-end phone stutters, the first thing to try is merging parts to cut the draw calls.

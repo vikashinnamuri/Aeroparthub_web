@@ -35,7 +35,10 @@ export function Footer() {
       </div>
       <div className="mt-14 flex flex-wrap justify-between gap-4 border-t-2 border-electric pt-6 text-sm text-white/80">
         <p>© {new Date().getFullYear()} AeroPartHub</p>
-        <Link href="/privacy/" className={link}>Privacy policy</Link>
+        <div className="flex flex-wrap gap-6">
+          <a href={asset("/third-party-notices.txt")} className={link}>Credits and licences</a>
+          <Link href="/privacy/" className={link}>Privacy policy</Link>
+        </div>
       </div>
     </footer>
   );

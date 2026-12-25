@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { ease, mix } from "@/animation/math";
 import { batteryState, flightState } from "@/animation/parts";
 import { story } from "@/animation/store";
+import { asset } from "@/content/site";
 import { rig } from "./rig";
 
 const vertexShader = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
@@ -52,6 +53,13 @@ function shadowTexture() {
 export function Effects() {
   const trail = useTrail();
   const texture = useMemo(shadowTexture, []);
+  // the finished aircraft's own contact shadow, computed offline by tools/blender/bake_shadow.py
+  const baked = useMemo(() => {
+    const t = new THREE.TextureLoader().load(asset("/renders/ground-shadow.webp"));
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  const contact = useRef<THREE.Mesh>(null!);
   const orbit = useRef<THREE.Group>(null!);
   const bench = useRef<THREE.Mesh>(null!);
   const ground = useRef<THREE.Mesh>(null!);
@@ -71,9 +79,13 @@ export function Effects() {
 
     const { lift } = flightState(p);
     const built = ease(0.47, 0.56, p);
-    (ground.current.material as THREE.MeshBasicMaterial).opacity = built * Math.max(0.15, 1 - lift / 6.5);
-    ground.current.visible = built > 0.01;
-    ground.current.scale.setScalar(1 + lift * 0.09);
+    const height = Math.max(0.15, 1 - lift / 6.5);
+    const complete = ease(0.84, 0.9, p); // soft stand-in shadow while parts move, the real one once built
+    for (const [mesh, amount] of [[ground.current, built * (1 - complete)], [contact.current, complete]] as const) {
+      (mesh.material as THREE.MeshBasicMaterial).opacity = amount * height;
+      mesh.visible = amount > 0.01;
+      mesh.scale.setScalar(1 + lift * 0.09);
+    }
   });
 
   return (
@@ -86,9 +98,13 @@ export function Effects() {
         <planeGeometry args={[3.6, 2.6]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh ref={ground} position={[0, -1.86, 0]} rotation-x={-Math.PI / 2} renderOrder={-1}>
-        <planeGeometry args={[10, 10]} />
+      <mesh ref={ground} position={[0, -3.87, 0]} rotation-x={-Math.PI / 2} renderOrder={-1}>
+        <planeGeometry args={[11, 11]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} opacity={0} />
+      </mesh>
+      <mesh ref={contact} position={[0, -3.865, 0]} rotation-x={-Math.PI / 2} renderOrder={-1}>
+        <planeGeometry args={[11, 11]} />
+        <meshBasicMaterial map={baked} transparent depthWrite={false} toneMapped={false} opacity={0} />
       </mesh>
     </>
   );

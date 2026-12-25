@@ -2,6 +2,7 @@
 
     python tools/blender/render_products.py [name ...]
 """
+import math
 import os
 import sys
 
@@ -9,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 
+import hardware
 import kit
 import parts
 import studio
@@ -49,45 +51,57 @@ def batteries():
     move(b, -1.55, -0.2, -0.7)
 
 
+def corner_xz(c):
+    sx, sz = hardware.CORNERS[c]
+    return sx * hardware.MOTOR_XZ, sz * hardware.MOTOR_XZ
+
+
 def motors():
-    a = parts.motor("FR")
-    x, z = parts.motor_xz("FR")
-    move(a, -x, -0.2, -z)
+    M = hardware.materials()
+    a = hardware.motor("FR", M)
+    x, z = corner_xz("FR")
+    move(a, -x, -hardware.MOTOR_BASE_Y, -z)
 
 
 def propellers():
+    M = hardware.materials()
     for c, dx, dy, turn in (("FR", -0.35, 0.0, 0.25), ("FL", 0.45, 0.35, -0.55)):
-        p = parts.prop(c)
-        x, z = parts.motor_xz(c)
+        p = hardware.prop(c, M)
         p.location = kit.B((dx, dy, 0))
         p.rotation_euler = (0, 0, turn)
 
 
 def escs():
+    M = hardware.materials()
     for i, c in enumerate(("FR", "FL")):
-        e = parts.esc(c)
-        e.location = kit.B((i * 0.25 - 0.1, i * 0.0, i * 0.75 - 0.35))
-        import math
-        x, z = parts.motor_xz(c)
+        e = hardware.esc(c, M)
+        e.location = kit.B((i * 0.25 - 0.1, 0, i * 0.75 - 0.35))
+        x, z = corner_xz(c)
         e.rotation_euler = (0, 0, math.atan2(z, x))
 
 
 def controller():
-    parts.flight_controller()
+    M = hardware.materials()
+    for f in hardware.frame(M):
+        if f.name != "flight_controller":
+            studio.hide(f)
+        else:
+            f.location = kit.B((0, 0, 0))
 
 
 def sensors():
-    r = parts.rangefinder()
+    M = hardware.materials()
+    r = hardware.rangefinder(M)
     r.location = kit.B((0.45, 0.15, 0.35))
     r.rotation_euler = (-1.25, 0, 0)          # turn the two lenses towards the viewer
-    g = parts.gps()
-    g.location = kit.B((-0.35, -0.55, -0.2))
+    g = hardware.gps(M)
+    g.location = kit.B((-0.35, -0.9, -0.2))
 
 
 def avionics():
-    parts.pdb().location = kit.B((-0.25, 0, -0.1))
-    r = parts.receiver()
-    r.location = kit.B((0.75, -0.05, 0.3))
+    M = hardware.materials()
+    hardware.pdb(M, kit.palette()["pcb"]).location = kit.B((-0.25, 0, -0.1))
+    hardware.receiver(M).location = kit.B((0.75, -0.05, 0.3))
 
 
 def charger():
@@ -95,21 +109,19 @@ def charger():
 
 
 def cameras():
-    parts.camera().location = kit.B((0, 0, 0))
+    hardware.camera(hardware.materials()).location = kit.B((0, 0, 0))
 
 
 def telemetry():
-    t = parts.telemetry()
-    t.location = kit.B((-0.35, 0, 0))
-    t2 = parts.telemetry()
-    t2.location = kit.B((0.4, -0.08, 0.55))
+    M = hardware.materials()
+    hardware.telemetry(M).location = kit.B((-0.35, 0, 0))
+    hardware.telemetry(M).location = kit.B((0.4, -0.08, 0.55))
 
 
 def frames():
-    for f in (parts.plate_top, parts.plate_bottom, parts.standoffs):
-        f()
-    for c in parts.CORNERS:
-        parts.arm(c)
+    for f in hardware.frame(hardware.materials()):
+        if f.name == "flight_controller":
+            studio.hide(f)
 
 
 shot("batteries", batteries, (-0.7, 0.15, -0.3), 1.75, az=24, el=10, size=(1200, 860), samples=48)
@@ -120,7 +132,7 @@ shot("controllers", controller, (0, 0.02, 0), 0.6, el=34)
 shot("sensors", sensors, (0, 0.2, 0), 0.95, az=28, el=20)
 shot("avionics", avionics, (0.15, 0.12, 0.1), 1.05, az=24, el=40)
 shot("chargers", charger, (0, 0, 0), 1.25, az=28, el=34)
-shot("cameras", cameras, (0, -0.25, 0.1), 0.72, az=30, el=12)
+shot("cameras", cameras, (0, 0.02, 0.1), 0.72, az=30, el=12)
 shot("telemetry", telemetry, (0.1, 0.45, 0), 1.15, az=26, el=22)
 shot("frames", frames, (0, 0, 0), 3.6, az=30, el=34, fill=1.0)
 
@@ -159,5 +171,5 @@ def exploded_still():
 
 shot("still-battery", hero_still, (-0.14, 0.27, 0), 1.45, az=27, el=6, size=(900, 1100), samples=64, lights=2,
      fill=1.0)
-shot("still-exploded", exploded_still, (0, 1.2, 0), 6.5, az=36, el=20, size=(1400, 1200), samples=40, fill=1.0)
-shot("still-drone", drone_still, (0, -0.1, 0), 3.3, az=34, el=24, size=(1600, 1000), samples=48, lights=5, fill=1.0)
+shot("still-exploded", exploded_still, (0, 0.1, 0), 7.0, az=36, el=20, size=(1400, 1200), samples=40, fill=1.0)
+shot("still-drone", drone_still, (0, -1.35, 0), 3.9, az=34, el=20, size=(1600, 1000), samples=48, lights=5, fill=1.0)

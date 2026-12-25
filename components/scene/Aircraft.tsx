@@ -91,7 +91,7 @@ function Battery() {
     const float = s.showcase;
     sway.current.lerp(rig.pointer, 1 - Math.exp(-delta * 4));
     const g = group.current;
-    g.position.set(0, s.y + Math.sin(t * 1.1) * 0.045 * float - (1 - intro) * 0.35, 0);
+    g.position.set(0, s.y + Math.sin(t * 1.1) * 0.045 * float - (1 - intro) * 0.35, s.z);
     g.rotation.x = (-Math.PI / 2) * s.turn - sway.current.y * 0.08 * float;
     g.rotation.y = (Math.sin(t * 0.5) * 0.07 + sway.current.x * 0.18) * float - (1 - intro) * 1.1;
     bits.strap.scale.y = 1 - 0.84 * s.strapFold;
@@ -210,7 +210,7 @@ function Drone() {
       <primitive object={scene} />
       {rotors.map((r, i) => (
         <mesh key={i} ref={(m) => void (discs.current[i] = m)} position={[r.home.x, r.home.y + 0.02, r.home.z]} rotation-x={-Math.PI / 2} visible={false}>
-          <circleGeometry args={[2.38, 64]} />
+          <circleGeometry args={[2.7, 64]} />
           <meshBasicMaterial map={disc} transparent depthWrite={false} opacity={0} side={THREE.DoubleSide} toneMapped={false} />
         </mesh>
       ))}
@@ -235,7 +235,7 @@ export function Aircraft() {
       <Suspense fallback={null}>
         <Drone />
       </Suspense>
-      <pointLight ref={glow} position={[0, 1.7, 0.4]} color="#3f8dff" distance={8} intensity={0} />
+      <pointLight ref={glow} position={[0, -0.6, 0.9]} color="#3f8dff" distance={8} intensity={0} />
     </group>
   );
 }

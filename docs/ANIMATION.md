@@ -31,12 +31,12 @@ Only the idle float, the opening reveal, pointer response and rotor spin use the
 | 0.47–0.55 | Airframe | Plates, arms and landing gear close up |
 | 0.55–0.63 | Propulsion | Motors line up over the arms and seat |
 | 0.65–0.73 | Electronics | Speed controllers, boards, sensors, radios and camera take their places |
-| 0.74–0.82 | Power | Battery turns flat, strap folds, settles on the tray, lead connects |
+| 0.74–0.82 | Power | Battery turns flat, comes down in front, strap folds, slides into its mount under the frame, lead connects |
 | 0.83–0.89 | Propellers | Line up above the shafts and drop on |
 | 0.89–0.945 | Complete | Orbit around the finished aircraft |
 | 0.945–1.00 | Flight | Rotors spin up, lift-off, shadow spreads and fades, camera follows |
 
-Industries then run as a second pinned sequence: one full-width scene per industry, crossfading with a small parallax.
+Industries then run as a second pinned sequence: one full-width photograph per industry, crossfading with a small parallax.
 
 ## Framing on any screen
 

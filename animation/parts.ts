@@ -25,8 +25,8 @@ const fixed: PartDef[] = [
   { name: "standoffs", group: "airframe", explode: [0, 0.5, 0], enter: [0.29, 0.314], join: [0.5, 0.525] },
   { name: "plate_top", group: "airframe", explode: [0, 1.25, 0], enter: [0.284, 0.31], join: [0.505, 0.535], close: { keep: 0.75, window: [0.705, 0.728] } },
   { name: "battery_tray", group: "airframe", explode: [0, 1.95, 0], enter: [0.296, 0.318], join: [0.52, 0.548], close: { keep: 0.75, window: [0.705, 0.728] } },
-  { name: "gear_L", group: "airframe", explode: [-1.0, -1.45, 0], enter: [0.292, 0.318], join: [0.515, 0.548] },
-  { name: "gear_R", group: "airframe", explode: [1.0, -1.45, 0], enter: [0.292, 0.318], join: [0.515, 0.548] },
+  { name: "gear_L", group: "airframe", explode: [-1.0, -0.9, 0], enter: [0.292, 0.318], join: [0.515, 0.548] },
+  { name: "gear_R", group: "airframe", explode: [1.0, -0.9, 0], enter: [0.292, 0.318], join: [0.515, 0.548] },
   { name: "pdb", group: "power", explode: [0, -1.35, 0], enter: [0.346, 0.364], join: [0.668, 0.69] },
   { name: "flight_controller", group: "control", explode: [0, 2.6, 0], enter: [0.366, 0.382], join: [0.674, 0.7] },
   { name: "gps", group: "control", explode: [-1.0, 1.35, -0.9], enter: [0.37, 0.386], join: [0.684, 0.71] },
@@ -68,13 +68,20 @@ export function partState(def: PartDef, p: number, out: { x: number; y: number; 
   return out;
 }
 
-/** The battery: on the bench, lifted above the exploded view, then turned flat and lowered onto its tray. */
+/** Where the pack sits once fitted (BATTERY_MOUNT_Y in tools/blender/hardware.py). */
+const MOUNT_Y = -1.3;
+
+/**
+ * The battery: on the bench, lifted above the exploded view, then turned flat, brought down in front of the
+ * aircraft and slid into its mount under the frame.
+ */
 export function batteryState(p: number) {
   const lift = ease(0.27, 0.305, p);
   const turn = ease(0.735, 0.778, p);
   const settle = ease(0.778, 0.816, p);
   return {
-    y: mix(mix(0, 4.2, lift), mix(2.5, 0.685, settle), turn),
+    y: mix(mix(0, 3.9, lift), MOUNT_Y, ease(0.746, 0.78, p)),
+    z: 3.9 * ease(0.735, 0.764, p) * (1 - settle),
     turn,
     strapFold: ease(0.762, 0.795, p),
     mounted: p > 0.806,

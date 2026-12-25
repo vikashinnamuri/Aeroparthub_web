@@ -18,7 +18,7 @@ export const ecosystem = [
   { id: "propulsion", name: "Propulsion", parts: "Brushless motors, propellers, speed controllers", text: "Precision propulsion components for UAV applications.", cta: "Explore motors", category: "motors" },
   { id: "power", name: "Power", parts: "Battery, power distribution, connectors", text: "Stores energy and delivers it to every system on board.", cta: "Explore batteries", category: "batteries" },
   { id: "control", name: "Control and Intelligence", parts: "Flight controller, GPS, sensors, receiver", text: "Keeps the aircraft stable and aware of where it is.", cta: "Explore controllers", category: "controllers" },
-  { id: "imaging", name: "Imaging and Communication", parts: "Camera gimbal, telemetry radio", text: "Carries pictures and data between aircraft and operator.", cta: "Explore cameras", category: "cameras" },
+  { id: "imaging", name: "Imaging and Communication", parts: "Cameras, telemetry radio", text: "Carries pictures and data between aircraft and operator.", cta: "Explore cameras", category: "cameras" },
 ] as const;
 export type GroupId = (typeof ecosystem)[number]["id"];
 
@@ -31,13 +31,14 @@ export const assemblyStages = [
   { at: 0.888, name: "Complete", text: "One system, built from individual components." },
 ];
 
+/** Each photo is a real, CC0 photograph (see docs/ASSETS.md). `focus` keeps its subject in view on narrow screens. */
 export const industries = [
-  { id: "agriculture", focus: 86, name: "Agriculture", text: "Hardware and power systems for agricultural UAV applications." },
-  { id: "inspection", focus: 66, name: "Industrial Inspection", text: "Drone components for inspection and monitoring applications." },
-  { id: "robotics", focus: 79, name: "Robotics and Autonomous Systems", text: "Power systems, propulsion and intelligent hardware for autonomous machines." },
-  { id: "mapping", focus: 92, name: "Mapping and Surveying", text: "Hardware components supporting positioning, aerial surveying and mapping applications." },
-  { id: "research", focus: 8, name: "Research and Development", text: "Components for engineers, institutions, innovators and research teams." },
-  { id: "logistics", focus: 91, name: "Logistics and Automation", text: "Hardware technologies for emerging autonomous logistics systems." },
+  { id: "agriculture", focus: 42, alt: "A dirt track between rows of young orchard trees at dusk", name: "Agriculture", text: "Hardware and power systems for agricultural UAV applications." },
+  { id: "inspection", focus: 70, alt: "Boiler equipment, gauges, pipework and a control desk inside a power station", name: "Industrial Inspection", text: "Drone components for inspection and monitoring applications." },
+  { id: "robotics", focus: 45, alt: "A machine workshop with an overhead crane and an open roller door", name: "Robotics and Autonomous Systems", text: "Power systems, propulsion and intelligent hardware for autonomous machines." },
+  { id: "mapping", focus: 60, alt: "A chalk quarry face under an evening sky", name: "Mapping and Surveying", text: "Hardware components supporting positioning, aerial surveying and mapping applications." },
+  { id: "research", focus: 55, alt: "The open test section of a wind tunnel in an aerodynamics laboratory", name: "Research and Development", text: "Components for engineers, institutions, innovators and research teams." },
+  { id: "logistics", focus: 45, alt: "A warehouse with stocked racking and a flatbed truck", name: "Logistics and Automation", text: "Hardware technologies for emerging autonomous logistics systems." },
 ];
 
 export const products = [

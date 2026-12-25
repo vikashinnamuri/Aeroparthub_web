@@ -67,9 +67,9 @@ def camera(target, radius, azimuth, elevation, fov=26, fill=0.9):
 
 
 def mounted_battery(root):
-    """Lays the pack flat on the tray, strap folded and the routed lead showing."""
+    """Lays the pack flat in its mount, strap folded and the routed lead showing."""
     root.rotation_euler = (math.radians(-90), 0, 0)     # same turn as the website applies about x
-    root.location = kit.B((0, parts.BATTERY_MOUNT_Y, 0))
+    root.location = kit.B((0, parts.BATTERY_MOUNT_Y, 0))   # slung under the payload rails
     for child in root.children:
         if child.name.startswith("batt_strap"):
             child.scale = (1, 1, 0.16)                   # site y is Blender z

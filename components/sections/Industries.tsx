@@ -50,7 +50,7 @@ export function Industries() {
           {industries.map((s, i) => (
             <li key={s.id} className="slide" style={{ opacity: i === 0 ? 1 : 0, "--fx": `${s.focus}%` } as React.CSSProperties}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(`/renders/ind-${s.id}.webp`)} alt={`Illustration: ${s.name.toLowerCase()}`} width={1600} height={1000} loading="lazy" decoding="async" />
+              <img src={asset(`/industries/${s.id}.webp`)} alt={s.alt} width={1600} height={1000} loading="lazy" decoding="async" />
               <div className="ind-text">
                 <h3>{s.name}</h3>
                 <p>{s.text}</p>

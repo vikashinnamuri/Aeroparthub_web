@@ -38,7 +38,7 @@ One `<Canvas>` behind the page.
 
 ```
 Scene
-├── Studio (generated environment map, key light)
+├── Studio (photographed studio HDRI, softboxes, key lights)
 ├── CameraDirector (framing keyframes)
 ├── Aircraft
 │   ├── Battery
@@ -62,8 +62,9 @@ app/page
 ```
 
 ## 8. Models
-Original models built by script in Blender (`tools/blender/`), exported as GLB and compressed. No downloaded or
-manufacturer CAD. They are **illustrative prototypes** until measured hardware exists. See `ASSETS.md`.
+Assembled by script in Blender (`tools/blender/`), exported as GLB and compressed. The airframe, motors, propellers,
+flight controller, depth camera and rangefinder are licensed third-party meshes; the battery, charger and remaining
+electronics are stand-ins until the client supplies references. See `ASSETS.md` and `CLIENT-ASSETS.md`.
 
 ## 9. Camera choreography
 Each keyframe says *what* to frame (a target and radius), *from where* (azimuth, elevation) and *into which part
